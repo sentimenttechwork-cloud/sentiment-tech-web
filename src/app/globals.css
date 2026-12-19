@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e30613;
+  --color-primary-dark: #a8000c;
+  --color-particle-red: #ff3545;
+  --color-primary-glow: #ffd6d9;
+  --color-primary-light: #fff1f2;
+  --color-secondary: #151515;
+  --color-footer: #111111;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f8fa;
+  --color-border: #e5e7eb;
+  --color-text-primary: #151515;
+  --color-text-secondary: #626262;
+  --color-text-muted: #737373;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #151515;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  *:focus-visible {
+    outline: 2px solid #e30613;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes footer-glow-shift {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translate(24px, -12px) scale(1.06);
+  }
+}
+
+.animate-marquee-fast {
+  animation: marquee-left 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-right 22s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-fast,
+.marquee-track:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+.animate-footer-glow {
+  animation: footer-glow-shift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-fast,
+  .animate-marquee-reverse,
+  .animate-footer-glow {
+    animation: none;
+  }
+}
