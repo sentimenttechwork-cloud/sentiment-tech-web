@@ -9,7 +9,7 @@ export const COMPANY_CONFIG = {
     displayName: "Sentiment Tech",
     legalName: "Sentiment Tech",
     tagline: "IT & Business Ops.",
-    domain: "https://sentiment.work",
+    domain: "https://www.sentimenttech.net",
     establishedDate: "1 January 2024",
     copyrightYear: 2026,
   },
