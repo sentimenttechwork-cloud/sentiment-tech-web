@@ -4,18 +4,31 @@ import { ArrowRight } from "lucide-react";
 import { RevealSection } from "@/components/RevealSection";
 import { TechMarquee } from "@/components/TechMarquee";
 import { TechnologyShowcase } from "@/components/TechnologyShowcase";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Technologies",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Technologies — Full-Stack, Cloud, AI & DevOps Stack",
   description:
-    "The technologies behind Sentiment Tech solutions across Frontend, Backend, Mobile, Database, Cloud, AI & ML, DevOps, Design, and Analytics.",
-};
+    "Explore the technologies behind Sentiment Tech solutions: React, Next.js, TypeScript, Node.js, Python, Flutter, PostgreSQL, AWS, Azure, Google Cloud, Docker, Kubernetes, and Power BI.",
+  path: "/technologies",
+  keywords: [
+    "Next.js TypeScript development",
+    "Python AI engineering",
+    "AWS Azure Google Cloud",
+    "Flutter React Native mobile",
+    "Docker Kubernetes DevOps",
+  ],
+});
 
 export default function TechnologiesPage() {
   return (
     <>
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[{ label: "Technologies", href: "/technologies" }]}
+          />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Technologies
           </p>

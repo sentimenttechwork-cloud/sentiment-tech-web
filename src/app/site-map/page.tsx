@@ -3,17 +3,21 @@ import Link from "next/link";
 import { SERVICES_DATA } from "@/config/services";
 import { INSIGHTS_DATA } from "@/config/insights";
 import { COMPANY_CONFIG } from "@/config/company";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Sitemap",
   description: "Full page directory for the Sentiment Tech corporate website.",
-};
+  path: "/site-map",
+});
 
 export default function HtmlSitemapPage() {
   return (
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div>
+          <Breadcrumbs items={[{ label: "Sitemap", href: "/site-map" }]} />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Directory
           </p>

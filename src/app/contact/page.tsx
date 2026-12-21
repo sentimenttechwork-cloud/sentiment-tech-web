@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import { Building2, Clock, Mail, MapPin, Calendar } from "lucide-react";
 import { COMPANY_CONFIG } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us — Discuss Your Software or IT Project",
   description:
-    "Connect with Sentiment Tech in Bharuch, Gujarat. Submit a project enquiry or reach our official business email.",
-};
+    "Connect with Sentiment Tech for custom software development, web and mobile applications, AI automation, cloud consulting, and technical support.",
+  path: "/contact",
+  keywords: [
+    "contact Sentiment Tech",
+    "software project consultation",
+    "IT consulting inquiry",
+  ],
+});
 
 export default function ContactPage() {
   const { brand, contact } = COMPANY_CONFIG;
@@ -16,6 +24,7 @@ export default function ContactPage() {
     <>
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Contact Us", href: "/contact" }]} />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Contact Us
           </p>

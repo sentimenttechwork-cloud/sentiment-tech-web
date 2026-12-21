@@ -3,12 +3,22 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { INDUSTRIES_DATA, type IndustryItem } from "@/config/industries";
 import { RevealSection } from "@/components/RevealSection";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Industries",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Industries — Domain-Tailored Software & IT Solutions",
   description:
-    "Technology solutions across Healthcare, Education, Banking & Finance, E-Commerce, Travel & Hospitality, Recruitment & HR, Real Estate, Manufacturing, Logistics, and Retail.",
-};
+    "Explore Sentiment Tech's industry software solutions across Healthcare, Education, Banking & Finance, E-Commerce, Travel & Hospitality, Recruitment & HR, Real Estate, Manufacturing, Logistics, and Retail.",
+  path: "/industries",
+  keywords: [
+    "healthcare software solutions",
+    "EdTech LMS development",
+    "fintech workflow automation",
+    "e-commerce platforms",
+    "manufacturing ERP software",
+  ],
+});
 
 function IndustryVisual({ item }: { item: IndustryItem }) {
   return (
@@ -103,6 +113,7 @@ export default function IndustriesPage() {
     <>
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Industries", href: "/industries" }]} />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Industries
           </p>

@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { InsightsExplorer } from "@/components/InsightsExplorer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Insights",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Insights — Software Engineering, AI & Operations Blog",
   description:
-    "Editorial insights on software development, AI in business operations, cloud computing, recruitment automation, and UI/UX design.",
-};
+    "Read Sentiment Tech editorial guides on custom software development, AI in business operations, cloud computing, recruitment automation, and UI/UX design.",
+  path: "/insights",
+  keywords: [
+    "software engineering blog",
+    "AI in business operations",
+    "choosing startup tech stack",
+    "benefits of custom software",
+  ],
+});
 
 export default function InsightsPage() {
   return (
     <>
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Insights", href: "/insights" }]} />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Insights &amp; Editorial
           </p>

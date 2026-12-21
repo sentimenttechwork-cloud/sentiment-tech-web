@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { COMPANY_CONFIG } from "@/config/company";
+import { buildPageMetadata } from "@/lib/seo";
 import { AnimatedTechGrid } from "@/components/AnimatedTechGrid";
 import { TypingHeadline } from "@/components/TypingHeadline";
 import { MagneticButton } from "@/components/MagneticButton";
@@ -13,6 +15,20 @@ import { AudienceSplitCTA } from "@/components/AudienceSplitCTA";
 import { LatestInsightsCarousel } from "@/components/LatestInsightsCarousel";
 import { FinalConvergenceCTA } from "@/components/FinalConvergenceCTA";
 import { RevealSection } from "@/components/RevealSection";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Custom Software Development, AI Solutions & IT Services",
+  description:
+    "Sentiment Tech builds scalable custom software, web and mobile applications, AI and machine learning systems, cloud infrastructure, and automated business workflows for startups, SMEs, and enterprises.",
+  path: "/",
+  keywords: [
+    "custom software development company",
+    "enterprise web application development",
+    "AI automation services",
+    "cloud DevOps consulting",
+    "IT and business operations",
+  ],
+});
 
 export default function HomePage() {
   const { hero, homeAbout, whyChooseUs, developmentProcess } = COMPANY_CONFIG;
@@ -100,7 +116,7 @@ export default function HomePage() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div className="pt-3">
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
             <MagneticButton>
               <Link
                 href="/about"
@@ -113,6 +129,18 @@ export default function HomePage() {
                 />
               </Link>
             </MagneticButton>
+            <Link
+              href="/industries"
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#151515] hover:border-[#E30613] hover:text-[#E30613] transition-colors"
+            >
+              <span>Industries We Serve</span>
+            </Link>
+            <Link
+              href="/technologies"
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#151515] hover:border-[#E30613] hover:text-[#E30613] transition-colors"
+            >
+              <span>Our Technology Stack</span>
+            </Link>
           </div>
         </RevealSection>
       </section>

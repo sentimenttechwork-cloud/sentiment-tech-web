@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
 import { INSIGHTS_DATA } from "@/config/insights";
+import { COMPANY_CONFIG } from "@/config/company";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return INSIGHTS_DATA.map((article) => ({ slug: article.slug }));
@@ -17,10 +21,13 @@ export async function generateMetadata({
   const article = INSIGHTS_DATA.find((a) => a.slug === slug);
   if (!article) return { title: "Article Not Found" };
 
-  return {
+  return buildPageMetadata({
     title: article.title,
     description: article.excerpt,
-  };
+    path: `/insights/${article.slug}`,
+    type: "article",
+    keywords: [article.category, article.title, "Sentiment Tech insights"],
+  });
 }
 
 export default async function InsightArticlePage({
@@ -35,6 +42,29 @@ export default async function InsightArticlePage({
     notFound();
   }
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    url: `${SITE_URL}/insights/${article.slug}`,
+    datePublished: "2024-01-01",
+    dateModified: "2026-01-01",
+    author: {
+      "@type": "Organization",
+      name: COMPANY_CONFIG.brand.displayName,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: COMPANY_CONFIG.brand.displayName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/sentiment-tech-logo.png`,
+      },
+    },
+  };
+
   const related = INSIGHTS_DATA.filter((a) => a.slug !== article.slug).slice(
     0,
     3
@@ -42,8 +72,15 @@ export default async function InsightArticlePage({
 
   return (
     <>
+      <JsonLd data={articleSchema} />
       <article className="bg-white py-14 sm:py-20 border-b border-neutral-200">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: "Insights", href: "/insights" },
+              { label: article.title, href: `/insights/${article.slug}` },
+            ]}
+          />
           <Link
             href="/insights"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#626262] hover:text-[#E30613] transition-colors mb-6"

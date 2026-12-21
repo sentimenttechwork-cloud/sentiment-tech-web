@@ -4,18 +4,44 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SERVICES_DATA } from "@/config/services";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { RevealSection } from "@/components/RevealSection";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = buildPageMetadata({
+  title: "IT Services & Software Development Solutions",
   description:
-    "Explore Sentiment Tech services: Custom Software Development, Web Development, Mobile Apps, AI & Machine Learning, Cloud Computing & DevOps, UI/UX Design, Data Analytics, Cybersecurity, and IT Consulting & Automation.",
-};
+    "Explore Sentiment Tech's 9 core IT services: Custom Software Development, Web Development, Mobile Apps, AI & Machine Learning, Cloud Computing & DevOps, UI/UX Design, Data Analytics, Cybersecurity, and IT Consulting & Automation.",
+  path: "/services",
+  keywords: [
+    "custom software development services",
+    "web and mobile app development",
+    "AI and ML development",
+    "cloud computing DevOps",
+    "cybersecurity consulting",
+    "business process automation",
+  ],
+});
 
 export default function ServicesOverviewPage() {
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Sentiment Tech IT Services",
+    itemListElement: SERVICES_DATA.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: service.title,
+      url: `${SITE_URL}/services/${service.slug}`,
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={itemListSchema} />
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Services", href: "/services" }]} />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Our Services
           </p>

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { COMPANY_CONFIG } from "@/config/company";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy Policy explaining how Sentiment Tech handles inquiry and career application data.",
-};
+    "Privacy Policy explaining how Sentiment Tech handles project inquiry and career application data.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   const { brand, contact } = COMPANY_CONFIG;
@@ -13,6 +16,9 @@ export default function PrivacyPolicyPage() {
   return (
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6">
+        <Breadcrumbs
+          items={[{ label: "Privacy Policy", href: "/privacy-policy" }]}
+        />
         <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
           Legal
         </p>

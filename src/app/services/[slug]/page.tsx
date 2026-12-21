@@ -8,6 +8,9 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 import { RevealSection } from "@/components/RevealSection";
 import { ApproachPipeline } from "@/components/ApproachPipeline";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICES_DATA.map((service) => ({ slug: service.slug }));
@@ -22,10 +25,12 @@ export async function generateMetadata({
   const service = SERVICES_DATA.find((s) => s.slug === slug);
   if (!service) return { title: "Service Not Found" };
 
-  return {
-    title: service.title,
+  return buildPageMetadata({
+    title: `${service.title} Services`,
     description: service.introduction,
-  };
+    path: `/services/${service.slug}`,
+    keywords: [service.title, ...service.subServices, ...service.technologiesUsed],
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -40,11 +45,48 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.introduction,
+    url: `${SITE_URL}/services/${service.slug}`,
+    provider: {
+      "@type": "Organization",
+      name: COMPANY_CONFIG.brand.displayName,
+      url: SITE_URL,
+    },
+    serviceType: service.subServices,
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: service.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  const relatedServices = SERVICES_DATA.filter((s) => s.slug !== service.slug).slice(0, 3);
+
   return (
     <>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
       {/* 1. Service Introduction Header */}
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: "Services", href: "/services" },
+              { label: service.title, href: `/services/${service.slug}` },
+            ]}
+          />
           <Link
             href="/services"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#626262] hover:text-[#E30613] transition-colors mb-6"
@@ -216,7 +258,35 @@ export default async function ServiceDetailPage({
         </RevealSection>
       </section>
 
-      {/* 6. Request a Consultation */}
+      {/* 6. Related Services Internal Linking */}
+      <section className="bg-white py-14 border-b border-neutral-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-[#151515] mb-6">
+            Related Technology Services
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {relatedServices.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/services/${rel.slug}`}
+                className="group rounded-xl border border-neutral-200 bg-[#F7F8FA] p-6 hover:border-[#E30613] hover:bg-white transition-colors"
+              >
+                <span className="text-xs font-bold text-[#E30613]">
+                  {rel.number}
+                </span>
+                <h3 className="mt-2 font-display text-lg font-bold text-[#151515] group-hover:text-[#E30613] transition-colors">
+                  {rel.title}
+                </h3>
+                <p className="mt-2 text-sm text-[#626262]">
+                  {rel.shortDescription}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Request a Consultation */}
       <section className="bg-[#E30613] text-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <h2 className="font-display text-3xl sm:text-4xl font-bold">

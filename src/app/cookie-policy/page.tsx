@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { COMPANY_CONFIG } from "@/config/company";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Cookie Policy",
   description: "Cookie Policy for the Sentiment Tech corporate website.",
-};
+  path: "/cookie-policy",
+});
 
 export default function CookiePolicyPage() {
   const { brand, contact } = COMPANY_CONFIG;
@@ -12,6 +15,9 @@ export default function CookiePolicyPage() {
   return (
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-6">
+        <Breadcrumbs
+          items={[{ label: "Cookie Policy", href: "/cookie-policy" }]}
+        />
         <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
           Legal
         </p>

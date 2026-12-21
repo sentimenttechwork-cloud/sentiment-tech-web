@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { PortfolioShowcase } from "@/components/PortfolioShowcase";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Work",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Our Work — Digital Product & Software Architecture Concepts",
   description:
-    "Explore Sentiment Tech's demonstration digital solutions across Web Applications, Mobile Applications, AI Solutions, Enterprise Software, and UI/UX Design.",
-};
+    "Explore Sentiment Tech's architectural demonstration projects across Web Applications, Mobile Applications, AI Solutions, Enterprise Software, and UI/UX Design.",
+  path: "/work",
+  keywords: [
+    "software engineering portfolio",
+    "AI resume screening concept",
+    "enterprise software architecture",
+    "web application case studies",
+  ],
+});
 
 export default function OurWorkPage() {
   return (
     <>
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Our Work", href: "/work" }]} />
           <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
             Our Work
           </p>

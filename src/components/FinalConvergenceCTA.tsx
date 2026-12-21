@@ -52,7 +52,7 @@ export function FinalConvergenceCTA() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = w < 768 ? 70 : 140;
+      const count = w < 768 ? 30 : 64;
       dots = Array.from({ length: count }, (_, i) => {
         const hx = Math.random() * w;
         const hy = Math.random() * h;

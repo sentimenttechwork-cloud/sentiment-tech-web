@@ -4,19 +4,30 @@ import { ArrowRight, Target, Eye, HeartHandshake } from "lucide-react";
 import { ABOUT_DATA } from "@/config/about";
 import { RevealSection } from "@/components/RevealSection";
 import { AboutVisualReveal } from "@/components/AboutVisualReveal";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us — Software Engineering & IT Operations Partner",
   description:
-    "Learn about Sentiment Tech (established 1 January 2024) — who we are, our mission, vision, core values, working approach, and company culture.",
-};
+    "Learn about Sentiment Tech (established 1 January 2024) — our mission, vision, core engineering values, and structured approach to custom software and business operations.",
+  path: "/about",
+  keywords: [
+    "about Sentiment Tech",
+    "software development partner",
+    "IT services company",
+    "business operations technology",
+  ],
+});
 
 export default function AboutPage() {
   return (
     <>
       {/* 1. Who We Are */}
       <section className="bg-[#F7F8FA] border-b border-neutral-200 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "About Us", href: "/about" }]} />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
               About Us • Est. 1 January 2024
@@ -35,6 +46,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-6">
             <AboutVisualReveal />
+          </div>
           </div>
         </div>
       </section>

@@ -12,7 +12,6 @@ interface FlowParticle {
   size: number;
   depth: number;
   isRed: boolean;
-  phase: number;
 }
 
 interface TrailDot {
@@ -29,7 +28,7 @@ export function AnimatedTechGrid() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const reducedMotionQuery = window.matchMedia(
@@ -52,8 +51,8 @@ export function AnimatedTechGrid() {
 
     const initParticles = (width: number, height: number) => {
       const isMobile = width < 768;
-      // Spec: 400-1200 on desktop (480 crisp 60fps particles), ~160 on mobile
-      const count = isMobile ? 160 : 480;
+      // Lightweight 60 FPS particle budget (210 desktop, 85 mobile)
+      const count = isMobile ? 85 : 210;
       const cols = Math.ceil(Math.sqrt((count * width) / Math.max(1, height)));
       const rows = Math.ceil(count / cols);
       const cellW = width / cols;
@@ -66,7 +65,7 @@ export function AnimatedTechGrid() {
           const hx = (c + 0.25 + Math.random() * 0.5) * cellW;
           const hy = (r + 0.25 + Math.random() * 0.5) * cellH;
           const depthLayer = list.length % 3;
-          const depth = depthLayer === 0 ? 0.45 : depthLayer === 1 ? 0.75 : 1.05;
+          const depth = depthLayer === 0 ? 0.5 : depthLayer === 1 ? 0.8 : 1.05;
           list.push({
             homeX: hx,
             homeY: hy,
@@ -74,10 +73,9 @@ export function AnimatedTechGrid() {
             y: hy,
             vx: 0,
             vy: 0,
-            size: 1.3 + (list.length % 3) * 0.75,
+            size: 1.4 + (list.length % 3) * 0.7,
             depth,
             isRed: list.length % 4 === 0,
-            phase: Math.random() * Math.PI * 2,
           });
         }
       }
@@ -87,7 +85,7 @@ export function AnimatedTechGrid() {
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = parent.clientWidth;
       const height = parent.clientHeight;
       canvas.width = width * dpr;
@@ -106,7 +104,7 @@ export function AnimatedTechGrid() {
       if (mouse.prevX > -5000) {
         const dx = nx - mouse.prevX;
         const dy = ny - mouse.prevY;
-        mouse.speed = Math.min(36, Math.hypot(dx, dy));
+        mouse.speed = Math.min(32, Math.hypot(dx, dy));
       }
       mouse.prevX = nx;
       mouse.prevY = ny;
@@ -121,13 +119,13 @@ export function AnimatedTechGrid() {
         ny >= 0 &&
         nx <= rect.width &&
         ny <= rect.height &&
-        trail.length < 28
+        trail.length < 18
       ) {
         trail.push({
-          x: nx + (Math.random() - 0.5) * 8,
-          y: ny + (Math.random() - 0.5) * 8,
-          alpha: 0.42,
-          size: 1.5 + Math.random() * 1.8,
+          x: nx + (Math.random() - 0.5) * 6,
+          y: ny + (Math.random() - 0.5) * 6,
+          alpha: 0.38,
+          size: 1.6 + Math.random() * 1.4,
           isRed: trail.length % 2 === 0,
         });
       }
@@ -166,7 +164,6 @@ export function AnimatedTechGrid() {
         mouse.speed *= 0.9;
       }
 
-      // Soft red ambient lighting following cursor
       if (mouse.x > -1000 && mouse.y > -1000) {
         const glow = ctx.createRadialGradient(
           mouse.x,
@@ -174,84 +171,76 @@ export function AnimatedTechGrid() {
           0,
           mouse.x,
           mouse.y,
-          240
+          210
         );
-        glow.addColorStop(0, "rgba(255, 214, 217, 0.42)");
-        glow.addColorStop(0.5, "rgba(227, 6, 19, 0.05)");
+        glow.addColorStop(0, "rgba(255, 214, 217, 0.36)");
+        glow.addColorStop(0.55, "rgba(227, 6, 19, 0.04)");
         glow.addColorStop(1, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // Dynamic fading cursor trail
       for (let i = trail.length - 1; i >= 0; i--) {
         const t = trail[i];
-        t.alpha *= 0.91;
+        t.alpha *= 0.9;
         ctx.fillStyle = t.isRed
           ? `rgba(255, 53, 69, ${t.alpha})`
-          : `rgba(21, 21, 21, ${t.alpha * 0.55})`;
+          : `rgba(21, 21, 21, ${t.alpha * 0.5})`;
         ctx.beginPath();
         ctx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
         ctx.fill();
-        if (t.alpha < 0.02) trail.splice(i, 1);
+        if (t.alpha < 0.025) trail.splice(i, 1);
       }
 
-      // Interactive Flow Field + Velocity-Sensitive Repulsion + Elastic Spring Return
-      const interactionRadius = 155;
-      const velocityBoost = 1 + mouse.speed * 0.08;
+      const interactionRadius = 150;
+      const velocityBoost = 1 + mouse.speed * 0.075;
+      ctx.lineCap = "round";
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-
-        // Invisible directional flow field angle
         const flowAngle =
-          Math.sin(p.homeX * 0.0045 + time * 0.7) * 1.4 +
-          Math.cos(p.homeY * 0.0045 - time * 0.55) * 1.4;
+          Math.sin(p.homeX * 0.0045 + time * 0.7) * 1.35 +
+          Math.cos(p.homeY * 0.0045 - time * 0.55) * 1.35;
 
         if (animate) {
-          // 3D parallax layer shift from cursor + gentle flow drift
-          const parallaxX = -mouse.normX * 16 * p.depth;
-          const parallaxY = -mouse.normY * 12 * p.depth;
+          const parallaxX = -mouse.normX * 14 * p.depth;
+          const parallaxY = -mouse.normY * 10 * p.depth;
           const targetX =
-            p.homeX + Math.cos(flowAngle) * 10 * p.depth + parallaxX;
+            p.homeX + Math.cos(flowAngle) * 9 * p.depth + parallaxX;
           const targetY =
-            p.homeY + Math.sin(flowAngle) * 10 * p.depth + parallaxY;
+            p.homeY + Math.sin(flowAngle) * 9 * p.depth + parallaxY;
 
-          // Elastic spring return (~900-1300ms settling)
-          p.vx += (targetX - p.x) * 0.028;
-          p.vy += (targetY - p.y) * 0.028;
+          p.vx += (targetX - p.x) * 0.032;
+          p.vy += (targetY - p.y) * 0.032;
 
-          // Cursor repulsion proportional to proximity & cursor velocity
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < interactionRadius && dist > 0.1) {
+          const distSq = dx * dx + dy * dy;
+          if (distSq < interactionRadius * interactionRadius && distSq > 1) {
+            const dist = Math.sqrt(distSq);
             const strength =
               ((interactionRadius - dist) / interactionRadius) *
-              2.2 *
+              2.1 *
               velocityBoost *
               p.depth;
             p.vx += (dx / dist) * strength;
             p.vy += (dy / dist) * strength;
           }
 
-          // Damping for smooth elastic settling
           p.vx *= 0.85;
           p.vy *= 0.85;
           p.x += p.vx;
           p.y += p.vy;
         }
 
-        // Draw short directional vector dash aligned with flow angle & velocity
         const speed = Math.hypot(p.vx, p.vy);
         const angle = speed > 0.4 ? Math.atan2(p.vy, p.vx) : flowAngle;
-        const dashLen = 3.5 + Math.min(7, speed * 1.4);
+        const dashLen = 4 + Math.min(7, speed * 1.4);
 
         ctx.strokeStyle = p.isRed
-          ? `rgba(255, 53, 69, ${0.42 + p.depth * 0.38})`
-          : `rgba(21, 21, 21, ${0.14 + p.depth * 0.2})`;
+          ? `rgba(255, 53, 69, ${0.42 + p.depth * 0.35})`
+          : `rgba(21, 21, 21, ${0.15 + p.depth * 0.18})`;
         ctx.lineWidth = p.size * 0.85;
-        ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(
@@ -266,7 +255,6 @@ export function AnimatedTechGrid() {
       }
     };
 
-    // Automatic suspension when scrolled off-screen
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -284,7 +272,7 @@ export function AnimatedTechGrid() {
     render();
 
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("mouseleave", onLeave);
 
