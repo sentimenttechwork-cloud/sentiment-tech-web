@@ -222,7 +222,7 @@ export function CareersSection() {
 
       {/* Active Vacancies (Displayed only when recruitment is open) */}
       {CAREERS_CONFIG.recruitmentOpen &&
-        CAREERS_CONFIG.activeVacancies.length > 0 && (
+      CAREERS_CONFIG.activeVacancies.length > 0 ? (
           <div>
             <div className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
@@ -278,7 +278,23 @@ export function CareersSection() {
               ))}
             </div>
           </div>
-        )}
+      ) : (
+        <div className="rounded-xl border border-neutral-200 bg-[#F7F8FA] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
+              Talent Network
+            </p>
+            <h2 className="mt-1 font-display text-lg font-bold text-[#151515]">
+              Submit a General Application or Internship Enquiry
+            </h2>
+            <p className="mt-1 text-sm text-[#626262]">
+              Select any discipline or internship track above and share your
+              resume below—our team reviews submissions for upcoming roles in
+              Bharuch, Gujarat.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Application Form */}
       <div

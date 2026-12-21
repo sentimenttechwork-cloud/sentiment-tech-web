@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Target, Eye, Users, HeartHandshake } from "lucide-react";
+import { ArrowRight, Target, Eye, HeartHandshake } from "lucide-react";
 import { ABOUT_DATA } from "@/config/about";
 import { RevealSection } from "@/components/RevealSection";
 import { AboutVisualReveal } from "@/components/AboutVisualReveal";
@@ -8,7 +8,7 @@ import { AboutVisualReveal } from "@/components/AboutVisualReveal";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Sentiment Tech — who we are, our mission, vision, core values, working approach, and company culture.",
+    "Learn about Sentiment Tech (established 1 January 2024) — who we are, our mission, vision, core values, working approach, and company culture.",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
-              About Us • Who We Are
+              About Us • Est. 1 January 2024
             </p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#151515] leading-[1.12]">
               Practical Software Engineering &amp; Operational Clarity
@@ -98,7 +98,7 @@ export default function AboutPage() {
         </RevealSection>
       </section>
 
-      {/* 4. Our Story, Working Approach & Company Culture */}
+      {/* 4. Our Story, Company Culture & Working Approach */}
       <section className="bg-white py-16 sm:py-20 border-b border-neutral-200">
         <RevealSection className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -162,52 +162,7 @@ export default function AboutPage() {
         </RevealSection>
       </section>
 
-      {/* 5. Leadership Team & Life at Sentiment Tech */}
-      <section className="bg-[#F7F8FA] py-16 sm:py-20 border-b border-neutral-200">
-        <RevealSection className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#E30613]">
-              <Users className="h-4 w-4" aria-hidden="true" />
-              <span>Leadership Team</span>
-            </div>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#151515]">
-              Leadership &amp; Accountability
-            </h2>
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {ABOUT_DATA.leadershipTeam.map((leader, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-xl border border-neutral-200 bg-white p-6"
-                >
-                  <div className="h-12 w-12 rounded-xl bg-[#151515] text-white flex items-center justify-center font-display font-bold text-sm">
-                    ST
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#151515]">
-                    {leader.name}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#E30613] mt-0.5">
-                    {leader.role}
-                  </p>
-                  <p className="mt-3 text-sm text-[#626262] leading-relaxed">
-                    {leader.bio}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-neutral-200 bg-white p-8">
-            <h2 className="font-display text-2xl font-bold text-[#151515]">
-              {ABOUT_DATA.lifeAtCompany.heading}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#626262] leading-relaxed max-w-3xl">
-              {ABOUT_DATA.lifeAtCompany.description}
-            </p>
-          </div>
-        </RevealSection>
-      </section>
-
-      {/* 6. Business Enquiries */}
+      {/* 5. Business Enquiries */}
       <section className="bg-[#E30613] text-white py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center space-y-5">
           <h2 className="font-display text-3xl font-bold">Business Enquiries</h2>
@@ -217,7 +172,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#E30613] hover:bg-[#151515] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#E30613] hover:bg-[#151515] hover:text-white transition-colors"
           >
             <span>Connect With Our Team</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

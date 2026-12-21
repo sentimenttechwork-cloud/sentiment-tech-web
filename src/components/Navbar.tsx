@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -14,9 +14,11 @@ import { MagneticButton } from "@/components/MagneticButton";
 
 export function Navbar() {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerTop, setDrawerTop] = useState(80);
   const [activeDropdown, setActiveDropdown] = useState<
     "services" | "industries" | null
   >(null);
@@ -33,6 +35,17 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const updateHeight = () => {
+      if (headerRef.current) {
+        setDrawerTop(headerRef.current.getBoundingClientRect().bottom);
+      }
+    };
+    updateHeight();
+    window.addEventListener("resize", updateHeight);
+    return () => window.removeEventListener("resize", updateHeight);
+  }, [bannerVisible, mobileMenuOpen, scrolled]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -53,7 +66,7 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header ref={headerRef} className="sticky top-0 z-50">
       {/* Dismissible Announcement Banner */}
       <AnimatePresence>
         {bannerVisible && (
@@ -98,18 +111,18 @@ export function Navbar() {
       <div
         className={`transition-all duration-300 ${
           scrolled
-            ? "bg-white/92 backdrop-blur-md border-b border-neutral-200 shadow-xs"
-            : "bg-white/80 backdrop-blur-sm border-b border-neutral-100"
+            ? "bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-xs"
+            : "bg-white/90 backdrop-blur-sm border-b border-neutral-100"
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-[74px] items-center justify-between gap-4">
+          <div className="flex h-20 items-center justify-between gap-4">
             <BrandLogo variant="dark" />
 
             {/* Desktop Navigation with Rounded Pill Hover Backgrounds */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden xl:flex items-center gap-1"
+              className="hidden xl:flex items-center gap-0.5"
             >
               {COMPANY_CONFIG.navigation.map((item) => {
                 const isActive =
@@ -132,7 +145,7 @@ export function Navbar() {
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         aria-expanded={isOpen}
-                        className={`relative inline-flex items-center gap-1 px-3.5 py-2 text-[13.5px] font-medium rounded-full transition-colors duration-200 ${
+                        className={`relative inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-[13.5px] font-medium rounded-full transition-colors duration-200 ${
                           isActive
                             ? "text-[#E30613] bg-[#FFF1F2]"
                             : "text-[#626262] hover:text-[#151515] hover:bg-[#F7F8FA]"
@@ -147,7 +160,7 @@ export function Navbar() {
                         />
                       </Link>
 
-                      {/* Progressive Full-Width Mega Menu */}
+                      {/* Progressive Mega Menu */}
                       <AnimatePresence>
                         {isOpen && (
                           <motion.div
@@ -280,7 +293,7 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative px-3.5 py-2 text-[13.5px] font-medium rounded-full transition-colors duration-200 ${
+                    className={`relative whitespace-nowrap px-3 py-2 text-[13.5px] font-medium rounded-full transition-colors duration-200 ${
                       isActive
                         ? "text-[#E30613] bg-[#FFF1F2]"
                         : "text-[#626262] hover:text-[#151515] hover:bg-[#F7F8FA]"
@@ -293,11 +306,11 @@ export function Navbar() {
             </nav>
 
             {/* Rounded Pill CTA Button */}
-            <div className="hidden xl:flex items-center">
+            <div className="hidden xl:flex items-center shrink-0">
               <MagneticButton>
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E30613] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#A8000C] active:scale-[0.98]"
+                  className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#E30613] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#A8000C] active:scale-[0.98]"
                 >
                   <span>Let&apos;s Talk</span>
                   <ArrowUpRight
@@ -336,7 +349,8 @@ export function Navbar() {
             animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, x: "100%" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden fixed inset-0 top-[74px] z-50 bg-[#111111] text-white flex flex-col justify-between p-6 overflow-y-auto"
+            style={{ top: drawerTop }}
+            className="xl:hidden fixed inset-x-0 bottom-0 z-50 bg-[#111111] text-white flex flex-col justify-between p-6 overflow-y-auto"
           >
             <nav aria-label="Mobile Navigation" className="space-y-1.5 pt-2">
               {COMPANY_CONFIG.navigation.map((item, idx) => {

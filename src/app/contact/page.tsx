@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, Clock, Mail, MapPin, Phone, Linkedin, Instagram } from "lucide-react";
+import { Building2, Clock, Mail, MapPin, Calendar } from "lucide-react";
 import { COMPANY_CONFIG } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
 
@@ -31,7 +31,7 @@ export default function ContactPage() {
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Verified Company Information (No Google Maps as requested) */}
+          {/* Verified Company Information */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-neutral-200 bg-[#F7F8FA] p-7 sm:p-8 space-y-6">
               <div>
@@ -50,13 +50,21 @@ export default function ContactPage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-semibold text-[#151515]">
-                      Registered Company Name
+                    <p className="font-semibold text-[#151515]">Company Name</p>
+                    <p className="mt-0.5">
+                      {brand.legalName} ({brand.tagline})
                     </p>
-                    <p className="mt-0.5">{brand.legalName}</p>
-                    <p className="mt-0.5 text-xs text-[#737373]">
-                      {contact.registrationNote}
-                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Calendar
+                    className="h-5 w-5 text-[#E30613] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold text-[#151515]">Established</p>
+                    <p className="mt-0.5">{brand.establishedDate}</p>
                   </div>
                 </div>
 
@@ -90,19 +98,6 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone
-                    className="h-5 w-5 text-[#E30613] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="font-semibold text-[#151515]">
-                      Business Contact Number
-                    </p>
-                    <p className="mt-0.5">{contact.phone}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
                   <Clock
                     className="h-5 w-5 text-[#E30613] shrink-0 mt-0.5"
                     aria-hidden="true"
@@ -110,22 +105,6 @@ export default function ContactPage() {
                   <div>
                     <p className="font-semibold text-[#151515]">Working Hours</p>
                     <p className="mt-0.5">{contact.businessHours}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-neutral-200 space-y-2.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#151515]">
-                  Social Channels
-                </p>
-                <div className="flex flex-col gap-2 text-xs text-[#626262]">
-                  <div className="flex items-center gap-2">
-                    <Linkedin className="h-4 w-4 text-[#E30613]" aria-hidden="true" />
-                    <span>{contact.socials.linkedin}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Instagram className="h-4 w-4 text-[#E30613]" aria-hidden="true" />
-                    <span>{contact.socials.instagram}</span>
                   </div>
                 </div>
               </div>

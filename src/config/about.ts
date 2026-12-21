@@ -2,8 +2,8 @@ export const ABOUT_DATA = {
   whoWeAre: {
     heading: "Who We Are",
     paragraphs: [
-      "Sentiment Tech is a technology services and business operations company focused on helping businesses improve their operations, build digital products and adopt modern technologies.",
-      "Our approach combines software engineering, thoughtful design and business strategy to deliver solutions tailored to each organisation's requirements.",
+      "Established on 1 January 2024 in Bharuch, Gujarat, Sentiment Tech is an IT services and business operations company focused on helping organizations improve their operations, build digital products, and adopt dependable modern technologies.",
+      "Our approach combines software engineering, thoughtful UI/UX design, and structured operational strategy to deliver solutions tailored to each organization's requirements.",
     ],
   },
   mission: {
@@ -51,25 +51,8 @@ export const ABOUT_DATA = {
   ourStory: {
     heading: "Our Story",
     content:
-      "[Placeholder: Verified Company Story — Replace with Sentiment Tech's authentic founding story, operational focus in Bharuch, Gujarat, and verified organizational milestones.]",
+      "Sentiment Tech was established on 1 January 2024 with a straightforward goal: bridging the gap between custom software engineering and day-to-day business operations. Operating from Bharuch, Gujarat, we work with startups, SMEs, and growing enterprises to replace fragmented manual workflows with well-structured web platforms, automation pipelines, and reliable technical support.",
   },
-  leadershipTeam: [
-    {
-      name: "[Placeholder: Founder / Director Name]",
-      role: "[Placeholder: Designation & Focus Area]",
-      bio: "[Placeholder: Verified biography covering engineering, IT operations, and business leadership background.]",
-    },
-    {
-      name: "[Placeholder: Technical Lead Name]",
-      role: "[Placeholder: Engineering / Architecture Lead]",
-      bio: "[Placeholder: Verified biography covering software architecture, cloud delivery, and QA oversight.]",
-    },
-    {
-      name: "[Placeholder: Operations Lead Name]",
-      role: "[Placeholder: Business Operations & Delivery Lead]",
-      bio: "[Placeholder: Verified biography covering process optimization, client coordination, and support operations.]",
-    },
-  ],
   companyCulture: {
     heading: "Company Culture",
     description:
@@ -100,9 +83,4 @@ export const ABOUT_DATA = {
         "Rigorous testing before launch and responsive ongoing support after release.",
     },
   ],
-  lifeAtCompany: {
-    heading: "Life at Sentiment Tech",
-    description:
-      "[Placeholder: Verified Workplace Overview — Add authentic photographs and team highlights from Sentiment Tech's Bharuch office when available.]",
-  },
 } as const;

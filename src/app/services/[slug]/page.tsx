@@ -47,26 +47,26 @@ export default async function ServiceDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#525252] hover:text-[#D90429] transition-colors mb-6"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#626262] hover:text-[#E30613] transition-colors mb-6"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to All Services</span>
           </Link>
 
           <div className="flex items-center gap-3.5">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#D90429]/25 bg-[#FFF1F2] text-[#D90429]">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#E30613]/25 bg-[#FFF1F2] text-[#E30613]">
               <ServiceIcon name={service.iconName} className="h-6 w-6" />
             </div>
-            <span className="font-display text-sm font-bold text-[#D90429]">
+            <span className="font-display text-sm font-bold text-[#E30613]">
               Service {service.number}
             </span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#171717] max-w-4xl leading-[1.12]">
+          <h1 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#151515] max-w-4xl leading-[1.12]">
             {service.title}
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-[#525252] max-w-3xl leading-relaxed">
+          <p className="mt-5 text-base sm:text-lg text-[#626262] max-w-3xl leading-relaxed">
             {service.introduction}
           </p>
 
@@ -74,7 +74,7 @@ export default async function ServiceDetailPage({
             {service.subServices.map((item) => (
               <span
                 key={item}
-                className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#171717]"
+                className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#151515]"
               >
                 {item}
               </span>
@@ -88,8 +88,8 @@ export default async function ServiceDetailPage({
         <RevealSection className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="rounded-xl border border-neutral-200 bg-[#F7F8FA] p-7 sm:p-8">
-              <div className="flex items-center gap-2.5 text-[#171717]">
-                <AlertTriangle className="h-5 w-5 text-[#D90429]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5 text-[#151515]">
+                <AlertTriangle className="h-5 w-5 text-[#E30613]" aria-hidden="true" />
                 <h2 className="font-display text-2xl font-bold">
                   Business Challenges
                 </h2>
@@ -98,18 +98,18 @@ export default async function ServiceDetailPage({
                 {service.businessChallenges.map((challenge) => (
                   <li
                     key={challenge}
-                    className="flex items-start gap-3 text-sm sm:text-base text-[#525252]"
+                    className="flex items-start gap-3 text-sm sm:text-base text-[#626262]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#D90429] shrink-0" />
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#E30613] shrink-0" />
                     <span>{challenge}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-xl border border-[#D90429]/25 bg-[#FFF1F2]/50 p-7 sm:p-8">
-              <div className="flex items-center gap-2.5 text-[#171717]">
-                <Sparkles className="h-5 w-5 text-[#D90429]" aria-hidden="true" />
+            <div className="rounded-xl border border-[#E30613]/25 bg-[#FFF1F2]/50 p-7 sm:p-8">
+              <div className="flex items-center gap-2.5 text-[#151515]">
+                <Sparkles className="h-5 w-5 text-[#E30613]" aria-hidden="true" />
                 <h2 className="font-display text-2xl font-bold">
                   Our Solutions
                 </h2>
@@ -118,10 +118,10 @@ export default async function ServiceDetailPage({
                 {service.ourSolutions.map((solution) => (
                   <li
                     key={solution}
-                    className="flex items-start gap-3 text-sm sm:text-base text-[#171717]"
+                    className="flex items-start gap-3 text-sm sm:text-base text-[#151515]"
                   >
                     <CheckCircle2
-                      className="h-5 w-5 text-[#D90429] shrink-0 mt-0.5"
+                      className="h-5 w-5 text-[#E30613] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{solution}</span>
@@ -137,17 +137,17 @@ export default async function ServiceDetailPage({
       <section className="bg-[#F7F8FA] py-16 sm:py-20 border-b border-neutral-200">
         <RevealSection className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="rounded-xl border border-neutral-200 bg-white p-7">
-            <h2 className="font-display text-xl font-bold text-[#171717]">
+            <h2 className="font-display text-xl font-bold text-[#151515]">
               Key Features
             </h2>
             <ul className="mt-5 space-y-3">
               {service.keyFeatures.map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-2.5 text-sm text-[#525252]"
+                  className="flex items-start gap-2.5 text-sm text-[#626262]"
                 >
                   <CheckCircle2
-                    className="h-4 w-4 text-[#D90429] shrink-0 mt-0.5"
+                    className="h-4 w-4 text-[#E30613] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -157,14 +157,14 @@ export default async function ServiceDetailPage({
           </div>
 
           <div className="rounded-xl border border-neutral-200 bg-white p-7">
-            <h2 className="font-display text-xl font-bold text-[#171717]">
+            <h2 className="font-display text-xl font-bold text-[#151515]">
               Technologies Used
             </h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {service.technologiesUsed.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-neutral-200 bg-[#F7F8FA] px-3 py-1.5 text-xs font-semibold text-[#171717]"
+                  className="rounded-lg border border-neutral-200 bg-[#F7F8FA] px-3 py-1.5 text-xs font-semibold text-[#151515]"
                 >
                   {tech}
                 </span>
@@ -173,16 +173,16 @@ export default async function ServiceDetailPage({
           </div>
 
           <div className="rounded-xl border border-neutral-200 bg-white p-7">
-            <h2 className="font-display text-xl font-bold text-[#171717]">
+            <h2 className="font-display text-xl font-bold text-[#151515]">
               Business Benefits
             </h2>
             <ul className="mt-5 space-y-3">
               {service.businessBenefits.map((benefit) => (
                 <li
                   key={benefit}
-                  className="flex items-start gap-2.5 text-sm text-[#525252]"
+                  className="flex items-start gap-2.5 text-sm text-[#626262]"
                 >
-                  <span className="mt-1.5 h-2 w-2 rounded-full bg-[#D90429] shrink-0" />
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-[#E30613] shrink-0" />
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -195,10 +195,10 @@ export default async function ServiceDetailPage({
       <section className="bg-white py-16 sm:py-20 border-b border-neutral-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#D90429]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E30613]">
               Delivery Lifecycle
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#171717]">
+            <h2 className="mt-2 font-display text-3xl font-bold text-[#151515]">
               Our Development Process
             </h2>
           </div>
@@ -217,7 +217,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* 6. Request a Consultation */}
-      <section className="bg-[#D90429] text-white py-16 sm:py-20">
+      <section className="bg-[#E30613] text-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <h2 className="font-display text-3xl sm:text-4xl font-bold">
             Request a Consultation for {service.title}
@@ -229,7 +229,7 @@ export default async function ServiceDetailPage({
           <div className="pt-2">
             <Link
               href={`/contact?service=${encodeURIComponent(service.title)}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-[#D90429] transition-colors hover:bg-[#171717] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#E30613] transition-colors hover:bg-[#151515] hover:text-white"
             >
               <span>Request a Consultation</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

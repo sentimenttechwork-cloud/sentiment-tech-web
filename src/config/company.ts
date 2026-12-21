@@ -10,20 +10,15 @@ export const COMPANY_CONFIG = {
     legalName: "Sentiment Tech",
     tagline: "IT & Business Ops.",
     domain: "https://sentiment.work",
+    establishedDate: "1 January 2024",
     copyrightYear: 2026,
   },
   contact: {
     email: "sentimenttech@sentiment.work",
-    phone: "[Placeholder: Verified Business Contact Number]",
     addressLine1: "410, Siddhanth Nagar, Behind Ashram Road",
     addressLine2: "Bharuch, Gujarat – 392001",
     country: "India",
     businessHours: "Monday – Friday, 9:30 AM – 6:30 PM IST",
-    registrationNote: "[Placeholder: Corporate Registration / GSTIN]",
-    socials: {
-      linkedin: "[Placeholder: Verified LinkedIn Company URL]",
-      instagram: "[Placeholder: Verified Instagram Profile URL]",
-    },
   },
   navigation: [
     { label: "Home", href: "/" },
@@ -46,7 +41,7 @@ export const COMPANY_CONFIG = {
   homeAbout: {
     heading: "Technology Built Around Your Business",
     paragraphs: [
-      "At Sentiment Tech, we bring together technology, creativity and business understanding to develop practical digital solutions.",
+      "Founded on 1 January 2024, Sentiment Tech brings together software engineering, thoughtful design and business understanding to develop practical digital solutions.",
       "From initial consultation and product design to development, deployment and ongoing support, we work with businesses throughout their digital journey.",
     ],
     ctaLabel: "Discover Our Company",

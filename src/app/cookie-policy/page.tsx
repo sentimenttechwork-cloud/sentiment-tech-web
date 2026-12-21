@@ -19,7 +19,7 @@ export default function CookiePolicyPage() {
           Cookie Policy
         </h1>
         <p className="text-sm text-[#737373]">
-          Effective Date: [Placeholder: Verified Effective Date]
+          Effective Date: 1 January 2024
         </p>
 
         <div className="space-y-5 text-sm sm:text-base leading-relaxed text-[#626262]">

@@ -46,37 +46,37 @@ export default async function InsightArticlePage({
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#525252] hover:text-[#D90429] transition-colors mb-6"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#626262] hover:text-[#E30613] transition-colors mb-6"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Insights</span>
           </Link>
 
           <div className="flex items-center gap-3 text-xs mb-4">
-            <span className="rounded-full bg-[#FFF1F2] px-3 py-1 font-semibold text-[#D90429]">
+            <span className="rounded-full bg-[#FFF1F2] px-3 py-1 font-semibold text-[#E30613]">
               {article.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-[#525252]">
+            <span className="inline-flex items-center gap-1 text-[#626262]">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               {article.readingTime}
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#171717] leading-[1.15]">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151515] leading-[1.15]">
             {article.title}
           </h1>
 
-          <p className="mt-5 text-lg text-[#525252] leading-relaxed border-b border-neutral-200 pb-8">
+          <p className="mt-5 text-lg text-[#626262] leading-relaxed border-b border-neutral-200 pb-8">
             {article.excerpt}
           </p>
 
           <div className="mt-8 space-y-8">
             {article.sections.map((section) => (
               <section key={section.heading} className="space-y-3">
-                <h2 className="font-display text-2xl font-bold text-[#171717]">
+                <h2 className="font-display text-2xl font-bold text-[#151515]">
                   {section.heading}
                 </h2>
-                <p className="text-base leading-relaxed text-[#525252]">
+                <p className="text-base leading-relaxed text-[#626262]">
                   {section.body}
                 </p>
               </section>
@@ -88,7 +88,7 @@ export default async function InsightArticlePage({
       {/* Related Articles */}
       <section className="bg-[#F7F8FA] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-[#171717] mb-8">
+          <h2 className="font-display text-2xl font-bold text-[#151515] mb-8">
             Related Articles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -96,17 +96,17 @@ export default async function InsightArticlePage({
               <Link
                 key={item.slug}
                 href={`/insights/${item.slug}`}
-                className="group rounded-xl border border-neutral-200 bg-white p-6 hover:border-[#D90429] transition-colors flex flex-col justify-between"
+                className="group rounded-xl border border-neutral-200 bg-white p-6 hover:border-[#E30613] transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-xs font-semibold text-[#D90429]">
+                  <span className="text-xs font-semibold text-[#E30613]">
                     {item.category}
                   </span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-[#171717] group-hover:text-[#D90429] transition-colors">
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#151515] group-hover:text-[#E30613] transition-colors">
                     {item.title}
                   </h3>
                 </div>
-                <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#171717] group-hover:text-[#D90429]">
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#151515] group-hover:text-[#E30613]">
                   <span>Read more</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>

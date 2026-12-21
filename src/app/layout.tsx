@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   description:
     "Sentiment Tech is an IT services and software development company delivering custom software, web and mobile apps, AI solutions, cloud engineering, and business automation.",
   metadataBase: new URL(COMPANY_CONFIG.brand.domain),
+  icons: {
+    icon: "/images/sentiment-tech-logo.png",
+    apple: "/images/sentiment-tech-logo.png",
+  },
   openGraph: {
     type: "website",
     title: `${COMPANY_CONFIG.brand.displayName} | ${COMPANY_CONFIG.brand.tagline}`,

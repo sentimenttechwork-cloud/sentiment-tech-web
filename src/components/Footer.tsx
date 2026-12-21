@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock, Linkedin, Instagram } from "lucide-react";
+import { Mail, MapPin, Clock } from "lucide-react";
 import { COMPANY_CONFIG } from "@/config/company";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -43,7 +43,7 @@ export function Footer() {
         className="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full animate-footer-glow"
         style={{
           background:
-            "radial-gradient(circle, rgba(217, 4, 41, 0.22) 0%, rgba(17, 17, 17, 0) 70%)",
+            "radial-gradient(circle, rgba(227, 6, 19, 0.22) 0%, rgba(17, 17, 17, 0) 70%)",
         }}
       />
 
@@ -57,22 +57,9 @@ export function Footer() {
               automation, cloud engineering, and IT consulting for startups,
               SMEs, and enterprises.
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              <span
-                title={contact.socials.linkedin}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-[#E30613] hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span
-                title={contact.socials.instagram}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-900 text-neutral-300 hover:border-[#E30613] hover:text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </div>
+            <p className="text-xs font-medium text-neutral-400">
+              Established: {brand.establishedDate}
+            </p>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -130,13 +117,6 @@ export function Footer() {
                 >
                   {contact.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone
-                  className="h-4 w-4 text-[#E30613] shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>{contact.phone}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin
