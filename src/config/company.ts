@@ -14,7 +14,7 @@ export const COMPANY_CONFIG = {
     copyrightYear: 2026,
   },
   contact: {
-    email: "sentimenttech@sentiment.work",
+    email: "sentimenttech@sentimenttech.net",
     addressLine1: "410, Siddhanth Nagar, Behind Ashram Road",
     addressLine2: "Bharuch, Gujarat – 392001",
     country: "India",

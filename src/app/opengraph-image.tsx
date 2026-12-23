@@ -121,7 +121,7 @@ export default function OpenGraphImage() {
         >
           <span>Global IT Services &amp; Software Engineering</span>
           <span style={{ color: "#E30613", fontWeight: 700 }}>
-            sentimenttech@sentiment.work
+            sentimenttech@sentimenttech.net
           </span>
         </div>
       </div>
@@ -129,3 +129,5 @@ export default function OpenGraphImage() {
     { ...size }
   );
 }
+
+
